@@ -4,12 +4,11 @@ go 1.23
 
 require (
 	github.com/gorilla/websocket v1.5.3
-	gobot.io/x/gobot v1.15.0
+	gobot.io/x/gobot v1.16.0
 )
 
 require (
-	github.com/gobuffalo/uuid v2.0.5+incompatible // indirect
-	github.com/gofrs/uuid v3.2.0+incompatible // indirect
+	github.com/gofrs/uuid v4.0.0+incompatible // indirect
 	github.com/hashicorp/errwrap v1.0.0 // indirect
 	github.com/hashicorp/go-multierror v1.0.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
