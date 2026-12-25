@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"sync"
 
 	"github.com/gorilla/websocket"
 )
@@ -11,8 +12,10 @@ import (
 // WebSocketServer represents the data structure that
 // keeps everything together for the web socket server
 type WebSocketServer struct {
-	upgrader     websocket.Upgrader
-	clients      map[*websocket.Conn]bool
+	upgrader websocket.Upgrader
+	// clients is the set of connected clients (*websocket.Conn).
+	// HTTP handlers add clients while Broadcasting reads and removes them.
+	clients      sync.Map
 	buzzerStream chan buzzerHit
 }
 
@@ -34,7 +37,6 @@ func NewWebSocketServer(buzzer chan buzzerHit) *WebSocketServer {
 				return true
 			},
 		},
-		clients:      make(map[*websocket.Conn]bool),
 		buzzerStream: buzzer,
 	}
 	return s
@@ -51,13 +53,15 @@ func (s *WebSocketServer) Broadcasting() {
 		log.Printf("Broadcasting message: %v\n", string(jsonMessage))
 
 		// Send to every client that is currently connected
-		for client := range s.clients {
+		s.clients.Range(func(key, _ any) bool {
+			client := key.(*websocket.Conn)
 			err := client.WriteMessage(websocket.TextMessage, jsonMessage)
 			if err != nil {
 				log.Printf("Websocket write message failed: %s", err)
 				s.DeregisterClient(client)
 			}
-		}
+			return true
+		})
 	}
 }
 
@@ -69,7 +73,7 @@ func (s *WebSocketServer) UpgradeConnection(w http.ResponseWriter, r *http.Reque
 
 // RegisterClient registers a new web client to our websocket connection.
 func (s *WebSocketServer) RegisterClient(client *websocket.Conn) {
-	s.clients[client] = true
+	s.clients.Store(client, true)
 	log.Printf("New client registered: %s", client.LocalAddr())
 }
 
@@ -77,5 +81,5 @@ func (s *WebSocketServer) RegisterClient(client *websocket.Conn) {
 func (s *WebSocketServer) DeregisterClient(client *websocket.Conn) {
 	defer log.Printf("Client signed off: %s", client.LocalAddr())
 	client.Close()
-	delete(s.clients, client)
+	s.clients.Delete(client)
 }
