@@ -1,4 +1,4 @@
-FROM golang:1.13
+FROM golang:1.27
 
 LABEL maintainer="andygrunwald@gmail.com"
 
@@ -11,6 +11,6 @@ EXPOSE 8181
 WORKDIR /go/src/app
 COPY . .
 
-RUN go build -i -o twb-websocket
+RUN go build -o twb-websocket
 
 ENTRYPOINT ["./twb-websocket"]
