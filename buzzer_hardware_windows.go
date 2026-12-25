@@ -1,3 +1,4 @@
+//go:build windows
 // +build windows
 
 package main
@@ -14,7 +15,7 @@ import (
 // This is only a dummy implementation for windows.
 // On windows, gobot seems not to compile.
 //
-// 	⨯ release failed after 2.41s error=failed to build for windows_amd64: # gobot.io/x/gobot/sysfs
+//	⨯ release failed after 2.41s error=failed to build for windows_amd64: # gobot.io/x/gobot/sysfs
 //	../Go/src/gobot.io/x/gobot/sysfs/i2c_device.go:70:3: undefined: syscall.SYS_IOCTL
 //	../Go/src/gobot.io/x/gobot/sysfs/i2c_device.go:84:3: undefined: syscall.SYS_IOCTL
 //	../Go/src/gobot.io/x/gobot/sysfs/i2c_device.go:201:3: undefined: syscall.SYS_IOCTL
