@@ -38,6 +38,7 @@ Have a look at
   - [Creating a new release](#creating-a-new-release)
   - [Raspberry GPIOs](#raspberry-gpios)
 - [Contribute](#contribute)
+- [License](#license)
 
 ## Features
 
@@ -271,3 +272,7 @@ Write an article in your blog, or tell us the story in an issue or make a Pull R
 But tell us. Let us know. Inspire us!
 
 We believe that we can do more together. Let's to it together! 🚀
+
+## License
+
+This project is released under the [Apache License 2.0](./LICENSE).
