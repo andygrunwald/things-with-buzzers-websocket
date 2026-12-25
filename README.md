@@ -108,11 +108,11 @@ Available colors:
 
 Get the [latest release](https://github.com/andygrunwald/things-with-buzzers-websocket/releases):
 
-Here is the example for _macOS / i386_:
+Here is the example for a _Raspberry Pi_:
 
 ```sh
-$ curl -O -J -L https://github.com/andygrunwald/things-with-buzzers-websocket/releases/latest/download/twb-websocket_macOS_i386.tar.gz
-$ tar -xvzf twb-websocket_macOS_i386.tar.gz
+$ curl -O -J -L https://github.com/andygrunwald/things-with-buzzers-websocket/releases/latest/download/twb-websocket_Linux_armv6.tar.gz
+$ tar -xvzf twb-websocket_Linux_armv6.tar.gz
 $ ./twb-websocket -help
 ```
 
@@ -245,7 +245,7 @@ $ git tag -a v0.1.0 -m "First release"
 $ git push origin v0.1.0
 
 # Ship the release
-$ goreleaser
+$ goreleaser release
 ```
 
 ### Raspberry GPIOs
