@@ -2,7 +2,7 @@ package main
 
 import (
 	"encoding/json"
-	"io/ioutil"
+	"io"
 	"net/http"
 )
 
@@ -20,7 +20,7 @@ func NewHttpBuzzer(buzzer chan buzzerHit) *HttpBuzzer {
 }
 
 func (hb *HttpBuzzer) buzz(w http.ResponseWriter, r *http.Request) {
-	reqBody, _ := ioutil.ReadAll(r.Body)
+	reqBody, _ := io.ReadAll(r.Body)
 	var buzz Buzz
 	json.Unmarshal(reqBody, &buzz)
 	switch buzz.Color {
